@@ -110,7 +110,7 @@ void main() {
 
     // The page changes height, as it does when the fonts arrive.
     tester.view.physicalSize = const Size(390, 844);
-    await _settle(tester);
+    await tester.pumpAndSettle();
     expect(top(), inInclusiveRange(48, 200));
 
     tester
@@ -181,6 +181,20 @@ void main() {
     AppRouter.router.go('/');
     await _settle(tester);
     expect(find.text('Download resume'), findsOneWidget);
+  });
+
+  testWidgets('certifications link to their credential', (tester) async {
+    await _open(tester, '/', desktop);
+    final certifications =
+        await tester.runAsync(PortfolioDataService.loadCertifications);
+    for (final item in certifications!) {
+      expect(find.text(item.title), findsOneWidget);
+      if (item.url != null) {
+        expect(Uri.parse(item.url!).isScheme('https'), isTrue);
+      }
+    }
+    expect(find.text('Show credential'),
+        findsNWidgets(certifications.where((c) => c.url != null).length));
   });
 
   testWidgets('light mode can be switched on', (tester) async {

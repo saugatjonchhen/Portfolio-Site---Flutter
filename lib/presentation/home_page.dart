@@ -45,23 +45,31 @@ class _HomePageState extends ConsumerState<HomePage> {
   /// Where the page was last placed for [HomePage.section].
   double? _heldAt = 0;
 
+  /// False until the first jump, so the top of the page never flashes by.
+  late bool _placed = widget.section == null;
+
   /// Keeps the requested section in view while fonts load and change the
   /// page's height, until the visitor scrolls.
   bool _holdSection(ScrollMetricsNotification notification) {
     if (_heldAt == null || notification.depth != 0) return false;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || _heldAt == null) return;
-      final position = PrimaryScrollController.of(context).position;
-      final moved = position.pixels != _heldAt &&
-          position.pixels != position.maxScrollExtent;
-      if (moved) {
-        _heldAt = null;
-        return;
-      }
-      scrollToKey(_sections[widget.section]!, animate: false);
-      _heldAt = position.pixels;
-    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _placeAtSection());
+    // This runs after the frame is done, so ask for the one that calls it.
+    WidgetsBinding.instance.scheduleFrame();
     return false;
+  }
+
+  void _placeAtSection() {
+    if (!mounted || _heldAt == null) return;
+    final position = PrimaryScrollController.of(context).position;
+    final moved = position.pixels != _heldAt &&
+        position.pixels != position.maxScrollExtent;
+    if (moved) {
+      _heldAt = null;
+      return;
+    }
+    scrollToKey(_sections[widget.section]!, animate: false);
+    _heldAt = position.pixels;
+    if (!_placed) setState(() => _placed = true);
   }
 
   @override
@@ -82,8 +90,13 @@ class _HomePageState extends ConsumerState<HomePage> {
               content: _content(data),
             );
             if (widget.section != null) {
+              if (!_placed) {
+                WidgetsBinding.instance
+                    .addPostFrameCallback((_) => _placeAtSection());
+              }
               return NotificationListener<ScrollMetricsNotification>(
-                  onNotification: _holdSection, child: page);
+                  onNotification: _holdSection,
+                  child: Opacity(opacity: _placed ? 1 : 0, child: page));
             }
             return PageStorage(bucket: _memory, child: page);
           },
@@ -181,6 +194,36 @@ class _HomePageState extends ConsumerState<HomePage> {
             ),
           ),
         const SizedBox(height: 64),
+        if (data.certifications.isNotEmpty) ...[
+          title('Certifications'),
+          for (final item in data.certifications)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 24),
+              child: LabelRow(
+                labelWidth: 150,
+                stackedGap: 0,
+                label: Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text(item.issued, style: text.bodySmall),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(item.title,
+                        style: text.bodyMedium!
+                            .copyWith(fontWeight: FontWeight.w500)),
+                    Text(item.issuer, style: quiet),
+                    if (item.url != null)
+                      TextLink('Show credential',
+                          style: text.labelMedium!
+                              .copyWith(color: theme.colorScheme.primary),
+                          onTap: () => openUrl(item.url!)),
+                  ],
+                ),
+              ),
+            ),
+          const SizedBox(height: 64),
+        ],
         title('Blogs', HomeSection.blogs),
         for (final blog in blogs)
           Padding(

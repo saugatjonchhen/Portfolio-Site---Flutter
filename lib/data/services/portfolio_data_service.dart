@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
 
+import '../models/certification.dart';
 import '../models/education.dart';
 import '../models/experience.dart';
 import '../models/project.dart';
@@ -17,6 +18,12 @@ class PortfolioDataService {
   static Future<List<Education>> loadEducation() async {
     final data = await _loadJsonList('assets/data/education.json');
     return data.map((e) => Education.fromJson(e)).toList();
+  }
+
+  /// Certifications
+  static Future<List<Certification>> loadCertifications() async {
+    final data = await _loadJsonList('assets/data/certifications.json');
+    return data.map((e) => Certification.fromJson(e)).toList();
   }
 
   /// Experience

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/models/certification.dart';
 import '../data/models/education.dart';
 import '../data/models/experience.dart';
 import '../data/models/project.dart';
@@ -10,12 +11,14 @@ import '../data/services/portfolio_data_service.dart';
 /// ----------------------------
 class PortfolioState {
   final List<Education> education;
+  final List<Certification> certifications;
   final List<Experience> experience;
   final List<Project> projects;
   final Map<String, List<String>> skills;
 
   const PortfolioState({
     required this.education,
+    required this.certifications,
     required this.experience,
     required this.projects,
     required this.skills,
@@ -24,6 +27,7 @@ class PortfolioState {
   factory PortfolioState.empty() {
     return const PortfolioState(
       education: [],
+      certifications: [],
       experience: [],
       projects: [],
       skills: {},
@@ -42,12 +46,14 @@ class PortfolioNotifier extends AsyncNotifier<PortfolioState> {
 
   Future<PortfolioState> _loadPortfolio() async {
     final education = await PortfolioDataService.loadEducation();
+    final certifications = await PortfolioDataService.loadCertifications();
     final experience = await PortfolioDataService.loadExperience();
     final projects = await PortfolioDataService.loadProjects();
     final skills = await PortfolioDataService.loadSkills();
 
     return PortfolioState(
       education: education,
+      certifications: certifications,
       experience: experience,
       projects: projects,
       skills: skills,
