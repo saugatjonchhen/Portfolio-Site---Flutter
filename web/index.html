@@ -4,6 +4,13 @@
     <base href="$FLUTTER_BASE_HREF">
 
     <meta charset="UTF-8">
+
+    <!-- Keep old "/#/path" links working now that URLs have no hash -->
+    <script>
+      if (location.hash.startsWith('#/')) {
+        history.replaceState(null, '', location.hash.slice(1));
+      }
+    </script>
     <meta content="IE=Edge" http-equiv="X-UA-Compatible">
     
     <!-- SEO Meta Tags -->
@@ -16,13 +23,13 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Saugat Jonchhen | Senior Mobile Developer">
     <meta property="og:description" content="Senior Mobile Developer specializing in building premium cross-platform experiences with Flutter.">
-    <meta property="og:image" content="https://raw.githubusercontent.com/saugatjonchhen/Portfolio-Site---Flutter/main/assets/images/preview.png">
+    <meta property="og:image" content="https://saugatjonchhen.netlify.app/preview.png">
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Saugat Jonchhen | Senior Mobile Developer">
     <meta name="twitter:description" content="Senior Mobile Developer specializing in building premium cross-platform experiences with Flutter.">
-    <meta name="twitter:image" content="https://raw.githubusercontent.com/saugatjonchhen/Portfolio-Site---Flutter/main/assets/images/preview.png">
+    <meta name="twitter:image" content="https://saugatjonchhen.netlify.app/preview.png">
 
     <!-- iOS meta tags & icons -->
     <meta name="mobile-web-app-capable" content="yes">

@@ -539,7 +539,7 @@ The modular design makes it easy to maintain and extend, while the custom label 
       author: 'Saugat Jonchhen',
       publishDate: '2025-12-22',
       readTime: '6 min read',
-      imageUrl: '/images/blog/flutter-seo-canvaskit.png',
+      imageUrl: '',
       category: 'Flutter Web',
       tags: [
         'Flutter',

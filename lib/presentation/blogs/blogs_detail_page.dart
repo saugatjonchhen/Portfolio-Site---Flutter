@@ -7,6 +7,7 @@ import '../../core/utils/responsive.dart';
 import '../../data/content/blog_content.dart';
 import '../../data/models/blog.dart';
 import '../components/app_bar_widget.dart';
+import '../components/blog_cover.dart';
 import '../components/footer.dart';
 
 class BlogDetailPage extends StatelessWidget {
@@ -42,6 +43,7 @@ class BlogDetailPage extends StatelessWidget {
     if (blog == null) {
       return Scaffold(
         appBar: const AppNavBar(),
+        endDrawer: const AppDrawer(),
         body: const Center(child: Text('Blog post not found')),
       );
     }
@@ -59,24 +61,24 @@ class BlogDetailPage extends StatelessWidget {
         child: Column(
           children: [
             // --- HERO IMAGE ---
-            Container(
-              height: 400,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: NetworkImage(blog.imageUrl),
-                  fit: BoxFit.cover,
-                ),
-              ),
-              child: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [Colors.black.withOpacity(0.7), Colors.transparent],
-                    begin: Alignment.bottomCenter,
-                    end: Alignment.topCenter,
+            Stack(
+              children: [
+                BlogCover(imageUrl: blog.imageUrl, height: 400),
+                Positioned.fill(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.black.withOpacity(0.7),
+                          Colors.transparent
+                        ],
+                        begin: Alignment.bottomCenter,
+                        end: Alignment.topCenter,
+                      ),
+                    ),
                   ),
                 ),
-              ),
+              ],
             ),
 
             // --- CONTENT COLUMN ---
@@ -97,15 +99,15 @@ class BlogDetailPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Meta Data
-                    Row(
+                    Wrap(
+                      spacing: 20,
+                      runSpacing: 8,
                       children: [
                         _MetaTag(
                             icon: FontAwesomeIcons.calendar,
                             text: blog.publishDate),
-                        const SizedBox(width: 20),
                         _MetaTag(
                             icon: FontAwesomeIcons.clock, text: blog.readTime),
-                        const SizedBox(width: 20),
                         _MetaTag(
                             icon: FontAwesomeIcons.tag, text: blog.category),
                       ],
@@ -230,14 +232,17 @@ class _MetaTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Icon(icon, size: 14, color: Theme.of(context).colorScheme.primary),
         const SizedBox(width: 8),
-        Text(
-          text,
-          style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+        Flexible(
+          child: Text(
+            text,
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+          ),
         ),
       ],
     );

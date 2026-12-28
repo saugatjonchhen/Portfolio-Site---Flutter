@@ -6,8 +6,8 @@ import '../../core/utils/responsive.dart';
 import '../../data/content/blog_content.dart';
 import '../../data/models/blog.dart';
 import '../components/app_bar_widget.dart';
+import '../components/blog_cover.dart';
 import '../components/footer.dart';
-import '../home_page.dart';
 
 class BlogsPage extends StatelessWidget {
   const BlogsPage({super.key});
@@ -139,17 +139,7 @@ class _BlogCardState extends State<_BlogCard> {
                 // 1. IMAGE
                 Stack(
                   children: [
-                    Container(
-                      height: 220,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.primary.withOpacity(0.1),
-                        image: DecorationImage(
-                          image: NetworkImage(blog.imageUrl),
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ),
+                    BlogCover(imageUrl: blog.imageUrl, height: 220),
                     // Category Badge
                     Positioned(
                       top: 16,

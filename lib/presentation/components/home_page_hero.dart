@@ -27,6 +27,11 @@ class HomePageHero extends ConsumerWidget {
     double horizontalPadding =
         ResponsiveLayout.isLargeScreen(context) ? 80 : 24;
 
+    // Scale with the screen on phones so "DEVELOPER" fits on one line
+    final headlineSize = ResponsiveLayout.isLargeScreen(context)
+        ? 90.0
+        : ((MediaQuery.of(context).size.width - 48) * 0.145).clamp(0.0, 60.0);
+
     return resumeAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (err, stack) => Center(child: Text('Error loading data: $err')),
@@ -64,8 +69,7 @@ class HomePageHero extends ConsumerWidget {
                     Text(
                       'SENIOR',
                       style: theme.textTheme.displayLarge!.copyWith(
-                        fontSize:
-                            ResponsiveLayout.isLargeScreen(context) ? 90 : 60,
+                        fontSize: headlineSize,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 3,
                         color: theme.colorScheme.onSurface.withOpacity(0.5),
@@ -74,8 +78,7 @@ class HomePageHero extends ConsumerWidget {
                     Text(
                       'MOBILE DEVELOPER',
                       style: theme.textTheme.displayLarge!.copyWith(
-                        fontSize:
-                            ResponsiveLayout.isLargeScreen(context) ? 90 : 60,
+                        fontSize: headlineSize,
                         fontWeight: FontWeight.w900,
                         color: theme.colorScheme.secondary,
                         letterSpacing: 3,
@@ -102,53 +105,37 @@ class HomePageHero extends ConsumerWidget {
                 const SizedBox(height: 60),
 
                 // --- 3. METRICS ---
-                (ResponsiveLayout.isLargeScreen(context)
-                        ? Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              _MetricItem(
-                                value: resumeData.yearsWorked,
-                                suffix: '+',
-                                label: 'Years Experience',
-                                theme: theme,
-                              ),
-                              _MetricItem(
-                                value: resumeData.projects.length,
-                                suffix: '+',
-                                label: 'Projects Completed',
-                                theme: theme,
-                              ),
-                              _MetricItem(
-                                value: resumeData.masteryCount,
-                                suffix: '+',
-                                label: 'Tech Stack',
-                                theme: theme,
-                              ),
-                            ],
-                          )
-                        : Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              _MetricItem(
-                                value: resumeData.yearsWorked,
-                                suffix: '+',
-                                label: 'Years Experience',
-                                theme: theme,
-                              ),
-                              _MetricItem(
-                                value: resumeData.projects.length,
-                                suffix: '+',
-                                label: 'Projects Completed',
-                                theme: theme,
-                              ),
-                              _MetricItem(
-                                value: resumeData.masteryCount,
-                                suffix: '+',
-                                label: 'Tech Stack',
-                                theme: theme,
-                              ),
-                            ],
-                          ))
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 16,
+                  children: [
+                    Flexible(
+                      child: _MetricItem(
+                        value: resumeData.yearsWorked,
+                        suffix: '+',
+                        label: 'Years Experience',
+                        theme: theme,
+                      ),
+                    ),
+                    Flexible(
+                      child: _MetricItem(
+                        value: resumeData.projects.length,
+                        suffix: '+',
+                        label: 'Projects Completed',
+                        theme: theme,
+                      ),
+                    ),
+                    Flexible(
+                      child: _MetricItem(
+                        value: resumeData.masteryCount,
+                        suffix: '+',
+                        label: 'Tech Stack',
+                        theme: theme,
+                      ),
+                    ),
+                  ],
+                )
                     .animate(delay: 400.ms)
                     .fadeIn(duration: 800.ms)
                     .scale(begin: const Offset(0.95, 0.95)),

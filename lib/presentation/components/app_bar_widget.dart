@@ -30,7 +30,8 @@ class AppNavBar extends ConsumerWidget implements PreferredSizeWidget {
             elevation: 0,
             centerTitle: false,
             title: Padding(
-              padding: const EdgeInsets.only(left: 20),
+              padding: EdgeInsets.only(
+                  left: MediaQuery.of(context).size.width > 768 ? 20 : 0),
               child: Text(
                 '<SAUGAT JONCHHEN. //',
                 style: theme.textTheme.titleMedium!.copyWith(

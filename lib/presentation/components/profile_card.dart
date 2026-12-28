@@ -83,6 +83,7 @@ class ProfileCard extends StatelessWidget {
               // Name
               Text(
                 'Saugat Jonchhen',
+                textAlign: TextAlign.center,
                 style: theme.textTheme.displaySmall!.copyWith(
                   fontSize: 32,
                   fontWeight: FontWeight.w800,
@@ -111,12 +112,14 @@ class ProfileCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  Text(
-                    'Senior Mobile Developer',
-                    style: theme.textTheme.titleMedium!.copyWith(
-                      color: theme.colorScheme.secondary,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.5,
+                  Flexible(
+                    child: Text(
+                      'Senior Mobile Developer',
+                      style: theme.textTheme.titleMedium!.copyWith(
+                        color: theme.colorScheme.secondary,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.5,
+                      ),
                     ),
                   ),
                 ],
@@ -155,34 +158,38 @@ class ProfileCard extends StatelessWidget {
               ),
               const SizedBox(height: 24),
 
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _SocialIcon(
-                    icon: FontAwesomeIcons.facebookF,
-                    url: "https://www.facebook.com/saugat.john09",
-                  ),
-                  const SizedBox(width: 20),
-                  _SocialIcon(
-                    icon: FontAwesomeIcons.instagram,
-                    url: "https://www.instagram.com/saugat.john09",
-                  ),
-                  const SizedBox(width: 20),
-                  _SocialIcon(
-                    icon: FontAwesomeIcons.linkedinIn,
-                    url: "https://www.linkedin.com/in/saugat-john09/",
-                  ),
-                  const SizedBox(width: 20),
-                  _SocialIcon(
-                    icon: FontAwesomeIcons.xTwitter,
-                    url: "https://www.x.com/SJonchhen",
-                  ),
-                  const SizedBox(width: 20),
-                  _SocialIcon(
-                    icon: FontAwesomeIcons.github,
-                    url: "https://github.com/saugatjonchhen",
-                  ),
-                ],
+              // Shrinks to fit so all icons stay visible on phones
+              const FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _SocialIcon(
+                      icon: FontAwesomeIcons.facebookF,
+                      url: "https://www.facebook.com/saugat.john09",
+                    ),
+                    SizedBox(width: 20),
+                    _SocialIcon(
+                      icon: FontAwesomeIcons.instagram,
+                      url: "https://www.instagram.com/saugat.john09",
+                    ),
+                    SizedBox(width: 20),
+                    _SocialIcon(
+                      icon: FontAwesomeIcons.linkedinIn,
+                      url: "https://www.linkedin.com/in/saugat-john09/",
+                    ),
+                    SizedBox(width: 20),
+                    _SocialIcon(
+                      icon: FontAwesomeIcons.xTwitter,
+                      url: "https://www.x.com/SJonchhen",
+                    ),
+                    SizedBox(width: 20),
+                    _SocialIcon(
+                      icon: FontAwesomeIcons.github,
+                      url: "https://github.com/saugatjonchhen",
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

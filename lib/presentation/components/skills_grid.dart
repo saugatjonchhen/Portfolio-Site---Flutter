@@ -218,14 +218,16 @@ class _SkillChip extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           // Text
-          Text(
-            skill,
-            style: theme.textTheme.labelSmall!.copyWith(
-              // Using the monospace Fira Code font for the tech tags
-              fontFamily: 'Fira Code',
-              fontSize: 12,
-              color: chipColor, // Use accent color for text
-              fontWeight: FontWeight.bold,
+          Flexible(
+            child: Text(
+              skill,
+              style: theme.textTheme.labelSmall!.copyWith(
+                // Using the monospace Fira Code font for the tech tags
+                fontFamily: 'Fira Code',
+                fontSize: 12,
+                color: chipColor, // Use accent color for text
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],
