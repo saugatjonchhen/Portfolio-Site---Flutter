@@ -41,10 +41,10 @@
     "client": "SumX Inc. pvt. ltd (Freelance)",
     "featured": true,
     "screenshots": [
-      "assets/images/projects/sumx1.png",
-      "assets/images/projects/sumx2.png"
+      "assets/images/projects/sumx-clock.jpg",
+      "assets/images/projects/sumx-timesheet.jpg"
     ],
-    "sampleScreenshots": true,
+    "screenshotRatio": 0.504,
     "role": null,
     "problem": null,
     "work": null,
@@ -65,10 +65,10 @@
     "client": "Educonnect Consultancy",
     "featured": true,
     "screenshots": [
-      "assets/images/projects/edu1.png",
-      "assets/images/projects/edu2.png"
+      "assets/images/projects/educonnect-home.jpg",
+      "assets/images/projects/educonnect-search.jpg"
     ],
-    "sampleScreenshots": true,
+    "screenshotRatio": 0.491,
     "role": null,
     "problem": null,
     "work": null,
