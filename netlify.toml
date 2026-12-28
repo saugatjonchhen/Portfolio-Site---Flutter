@@ -1,8 +1,10 @@
 # netlify.toml
 
 # Base configuration for the site
+# Flutter is pinned because newer releases can break dependencies
+# (3.50 rejects font_awesome_flutter 10). Keep in sync with local Flutter.
 [build]
-command = "flutter build web --release"
+command = "git clone --depth 1 -b 3.35.6 https://github.com/flutter/flutter.git $HOME/flutter-sdk && $HOME/flutter-sdk/bin/flutter build web --release"
 publish = "build/web"
 
 # Essential configuration for single-page apps (SPA) like Flutter
@@ -11,12 +13,3 @@ publish = "build/web"
 from = "/*"
 to = "/index.html"
 status = 200
-
-# Install Flutter SDK using the build plugin
-[[plugins]]
-package = "netlify-plugin-flutter"
-# The plugin passes this to `git clone -b`, so a version tag works too.
-# Pinned because newer Flutter releases can break dependencies
-# (3.50 rejects font_awesome_flutter 10). Keep in sync with local Flutter.
-[plugins.inputs]
-channel = "3.35.6"
