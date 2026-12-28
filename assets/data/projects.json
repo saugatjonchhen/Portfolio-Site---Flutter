@@ -21,9 +21,9 @@
     ],
     "screenshotRatio": 0.491,
     "role": null,
-    "problem": null,
-    "work": null,
-    "result": null
+    "problem": "It is hard to keep track of how many calories you eat and how many you burn in a day.",
+    "work": "Dumci lets people log their meals and see what is in them, including calories, protein, fat and carbohydrates. It also connects to Apple Health, so exercise is counted alongside food.",
+    "result": "People can follow their progress over time and go through their data with a professional."
   },
   {
     "id": "sumx",
@@ -46,9 +46,9 @@
     ],
     "screenshotRatio": 0.504,
     "role": null,
-    "problem": null,
-    "work": null,
-    "result": null
+    "problem": "Employers needed a reliable way to keep track of their employees' work.",
+    "work": "SumX lets employees clock in and out from their phone, recording their working hours and location.",
+    "result": "Employers now have a clear record of working time for each employee."
   },
   {
     "id": "educonnect",
@@ -70,9 +70,9 @@
     ],
     "screenshotRatio": 0.491,
     "role": null,
-    "problem": null,
-    "work": null,
-    "result": null
+    "problem": "Students had no proper platform for exploring courses at foreign universities.",
+    "work": "Educonnect is a single app where students can search for courses, apply to universities and get advice on both.",
+    "result": "Students can now review courses, prices and ratings in one place before deciding where to apply."
   },
   {
     "id": "datingscript",
