@@ -1,18 +1,22 @@
 class AppConstants {
-  static const String appName = 'Personal Portfolio';
+  static const String name = 'Saugat Jonchhen';
+  static const String role = 'Senior Mobile Developer';
+  static const String photo = 'assets/images/img_profile.jpg';
+
   static const String resumeUrl = '/resume.pdf';
+  static const String emailUrl = 'mailto:saugat.john09@gmail.com';
+  static const String githubUrl = 'https://github.com/saugatjonchhen';
+  static const String linkedinUrl =
+      'https://www.linkedin.com/in/saugat-john09/';
 
-  static const double mobileBreakpoint = 600;
-  static const double tabletBreakpoint = 900;
-  static const double desktopBreakpoint = 1200;
+  static const Map<String, String> socials = {
+    'GitHub': githubUrl,
+    'LinkedIn': linkedinUrl,
+    'X': 'https://www.x.com/SJonchhen',
+    'Instagram': 'https://www.instagram.com/saugat.john09',
+    'Facebook': 'https://www.facebook.com/saugat.john09',
+  };
 
-  static const double paddingSmall = 8.0;
-  static const double paddingMedium = 16.0;
-  static const double paddingLarge = 24.0;
-  static const double paddingXLarge = 32.0;
-
-  static const String githubUrl = 'https://github.com/yourusername';
-  static const String linkedinUrl = 'https://linkedin.com/in/yourusername';
-  static const String twitterUrl = 'https://twitter.com/yourusername';
-  static const String email = 'your.email@example.com';
+  /// From this width up, the profile panel stays fixed beside the content.
+  static const double wideLayout = 1100;
 }

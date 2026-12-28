@@ -1,11 +1,11 @@
 {
-    "name": "portfolio",
-    "short_name": "portfolio",
+    "name": "Saugat Jonchhen, Senior Mobile Developer",
+    "short_name": "Saugat J.",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#191817",
+    "theme_color": "#191817",
+    "description": "Portfolio of Saugat Jonchhen, Senior Mobile Developer.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

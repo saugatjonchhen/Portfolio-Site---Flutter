@@ -1,5 +1,56 @@
 [
   {
+    "id": "dumci",
+    "title": "Dumci",
+    "description": "A food/calorie tracking app.",
+    "tags": [
+      "Firebase",
+      "Android",
+      "iOS",
+      "AI"
+    ],
+    "imageUrl": "https://play-lh.googleusercontent.com/-OFNjYwELO9lLg7Uk1DUxMZGZv99jGzsFfiIoJ-F3phB7BjoAcDC4ZASDRsbGDwUBc4=w480-h960-rw",
+    "demoUrl": "https://play.google.com/store/apps/details?id=com.dumci.nutritionapp&hl=en",
+    "sourceUrl": null,
+    "client": "BitsKraft pvt. ltd.",
+    "featured": true,
+    "screenshots": [
+      "assets/images/projects/dumci1.png",
+      "assets/images/projects/dumci2.png",
+      "assets/images/projects/dumci3.png"
+    ],
+    "sampleScreenshots": true,
+    "role": null,
+    "problem": null,
+    "work": null,
+    "result": null
+  },
+  {
+    "id": "sumx",
+    "title": "SumX App",
+    "description": "An ERP Suite application.",
+    "tags": [
+      "ERP",
+      "Android",
+      "iOS",
+      "AI"
+    ],
+    "imageUrl": "https://play-lh.googleusercontent.com/xldU0xjUgZTv1yE1CAyE3v4x6vx_oxOHhTeZTc9-G95Lln2qBdc4Iwc7eDg31pvprKw=w480-h960-rw",
+    "demoUrl": "https://sumxai.com/",
+    "sourceUrl": null,
+    "client": "SumX Inc. pvt. ltd (Freelance)",
+    "featured": true,
+    "screenshots": [
+      "assets/images/projects/sumx1.png",
+      "assets/images/projects/sumx2.png"
+    ],
+    "sampleScreenshots": true,
+    "role": null,
+    "problem": null,
+    "work": null,
+    "result": null
+  },
+  {
     "id": "educonnect",
     "title": "Educonnect",
     "description": "Education consultancy platform developed using Flutter.",
@@ -11,21 +62,17 @@
     "imageUrl": "https://play-lh.googleusercontent.com/g1K8SOnyWEfxlF0jR1hd5x3pYZnk_pq5WUAykMuN34IIDHEEtPric5mJrJQBUvF1ggA=w480-h960-rw",
     "demoUrl": "https://www.educonnect.com.au",
     "sourceUrl": null,
-    "client": "Educonnect Consultancy"
-  },
-  {
-    "id": "aiden-sap",
-    "title": "Aiden (SAP)",
-    "description": "Web-based POS system integrated with SAP.",
-    "tags": [
-      "Flutter Web",
-      "SAP",
-      "POS"
+    "client": "Educonnect Consultancy",
+    "featured": true,
+    "screenshots": [
+      "assets/images/projects/edu1.png",
+      "assets/images/projects/edu2.png"
     ],
-    "imageUrl": null,
-    "demoUrl": null,
-    "sourceUrl": null,
-    "client": "Proshore Nepal Pvt. Ltd."
+    "sampleScreenshots": true,
+    "role": null,
+    "problem": null,
+    "work": null,
+    "result": null
   },
   {
     "id": "datingscript",
@@ -38,6 +85,20 @@
     ],
     "imageUrl": "https://play-lh.googleusercontent.com/CdaIW2XODLSYn-H8ACDRTDfU2HgikQqgl1nUTgoZWB5YZitRev6Am1i1DSczxrsdUcrv=w480-h960-rw",
     "demoUrl": "https://play.google.com/store/apps/details?id=com.datingscript",
+    "sourceUrl": null,
+    "client": "Proshore Nepal Pvt. Ltd."
+  },
+  {
+    "id": "aiden-sap",
+    "title": "Aiden (SAP)",
+    "description": "Web-based POS system integrated with SAP.",
+    "tags": [
+      "Flutter Web",
+      "SAP",
+      "POS"
+    ],
+    "imageUrl": null,
+    "demoUrl": null,
     "sourceUrl": null,
     "client": "Proshore Nepal Pvt. Ltd."
   },
@@ -83,7 +144,7 @@
   {
     "id": "portfolio-site",
     "title": "My Personal Portfolio",
-    "description": "Personal portfolio created in flutter web.",
+    "description": "Personal portfolio created in Flutter Web.",
     "tags": [
       "Flutter Web"
     ],
@@ -91,35 +152,5 @@
     "demoUrl": "https://saugatjonchhen.netlify.app/",
     "sourceUrl": "https://github.com/saugatjonchhen/Portfolio-Site---Flutter",
     "client": "Self Project"
-  },
-  {
-    "id": "sumx",
-    "title": "SumX App",
-    "description": "An EPR Suite application.",
-    "tags": [
-      "ERP",
-      "Android",
-      "iOS",
-      "AI"
-    ],
-    "imageUrl": "https://play-lh.googleusercontent.com/xldU0xjUgZTv1yE1CAyE3v4x6vx_oxOHhTeZTc9-G95Lln2qBdc4Iwc7eDg31pvprKw=w480-h960-rw",
-    "demoUrl": "https://sumxai.com/",
-    "sourceUrl": null,
-    "client": "SumX Inc. pvt. ltd (Freelance)"
-  },
-  {
-    "id": "dumci",
-    "title": "Dumci",
-    "description": "A food/calorie tracking app.",
-    "tags": [
-      "Firebase",
-      "Android",
-      "iOS",
-      "AI"
-    ],
-    "imageUrl": "https://play-lh.googleusercontent.com/-OFNjYwELO9lLg7Uk1DUxMZGZv99jGzsFfiIoJ-F3phB7BjoAcDC4ZASDRsbGDwUBc4=w480-h960-rw",
-    "demoUrl": "https://play.google.com/store/apps/details?id=com.dumci.nutritionapp&hl=en",
-    "sourceUrl": null,
-    "client": "BitsKraft pvt. ltd."
   }
 ]

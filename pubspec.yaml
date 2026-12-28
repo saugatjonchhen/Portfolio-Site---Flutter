@@ -16,9 +16,6 @@ dependencies:
   url_launcher: ^6.2.0
   # State Management
   flutter_riverpod: ^2.4.9
-  font_awesome_flutter: ^10.7.0
-  # Animations/Visuals
-  flutter_animate: ^4.1.1
   flutter_markdown_plus: ^1.0.5
 
 dev_dependencies:
@@ -30,4 +27,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    - assets/images/projects/
     - assets/data/

@@ -1,209 +1,79 @@
-// lib/core/theme/app_theme.dart (MODIFIED FOR NEW AESTHETIC)
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+/// Warm neutrals and one accent. Roles used across the app:
+/// `surface` page, `surfaceContainer` panels, `onSurface` text,
+/// `onSurfaceVariant` quiet text, `outlineVariant` hairlines,
+/// `outline` chart bars, `primary` accent.
 class AppTheme {
-  // ------------------------------------
-  // --- LIGHT MODE PALETTE (Refined Green/Teal) ---
-  // ------------------------------------
-  static const Color primaryLight = Color(0xFF059669); // Deep Teal/Green
-  static const Color secondaryLight = Color(0xFF10B981);
-  static const Color backgroundLight = Color(0xFFF8F9FA); // Off-White
-  static const Color surfaceLight = Color(0xFFFFFFFF); // Pure White
-  static const Color surfaceVariantLight = Color(0xFFF1F5F9); // Light Slate
-  static const Color textPrimaryLight = Color(0xFF111827); // Near-Black
-  static const Color textSecondaryLight = Color(0xFF6B7280); // Mid-Gray
+  static final ThemeData darkTheme = _build(const ColorScheme.dark(
+    surface: Color(0xFF191817),
+    surfaceContainer: Color(0xFF26241F),
+    onSurface: Color(0xFFF1EEE8),
+    onSurfaceVariant: Color(0xFFB9B3A9),
+    outline: Color(0xFF6F6A62),
+    outlineVariant: Color(0xFF34312D),
+    primary: Color(0xFFFF7A57),
+    onPrimary: Color(0xFF191817),
+  ));
 
-  // ------------------------------------
-  // --- DARK MODE PALETTE (Deep Slate & Energetic Green) ---
-  // ------------------------------------
-  static const Color primaryDark =
-      Color(0xFF10B981); // Refined Energetic Green
-  static const Color secondaryDark = Color(0xFF34D399);
-  static const Color backgroundDark = Color(0xFF0B1120); // Deeper Dark Navy
-  static const Color surfaceDark = Color(0xFF1E293B);
-  static const Color surfaceVariantDark = Color(0xFF334155);
-  static const Color primaryTextDark = Color(0xFFF8FAFC);
-  static const Color secondaryTextDark = Color(0xFF94A3B8);
+  static final ThemeData lightTheme = _build(const ColorScheme.light(
+    surface: Color(0xFFFAFAF9),
+    surfaceContainer: Color(0xFFECEBE9),
+    onSurface: Color(0xFF1C1B1A),
+    onSurfaceVariant: Color(0xFF5E5A55),
+    outline: Color(0xFFA9A49D),
+    outlineVariant: Color(0xFFDCD9D5),
+    primary: Color(0xFFBF3A17),
+    onPrimary: Color(0xFFFFFFFF),
+  ));
 
-  // Glassmorphism & Gradients
-  static Color glassSurfaceDark = const Color(0xFF1E293B).withOpacity(0.7);
-  static Color glassSurfaceLight = const Color(0xFFFFFFFF).withOpacity(0.7);
-  static const Color glassBorderDark = Color(0xFF334155);
-  static const Color glassBorderLight = Color(0xFFE2E8F0);
+  static ThemeData _build(ColorScheme scheme) {
+    TextStyle text(double size, double height,
+            {bool medium = false, double spacing = 0, Color? color}) =>
+        GoogleFonts.schibstedGrotesk(
+          fontSize: size,
+          height: height,
+          fontWeight: medium ? FontWeight.w500 : FontWeight.w400,
+          letterSpacing: spacing * size,
+          color: color ?? scheme.onSurface,
+        );
+    final quiet = scheme.onSurfaceVariant;
 
-  static const LinearGradient primaryGradient = LinearGradient(
-    colors: [primaryDark, secondaryDark],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
-
-  // ------------------------------------
-  // --- THEME DATA DEFINITIONS ---
-  // ------------------------------------
-
-  static ThemeData lightTheme = ThemeData(
-    useMaterial3: true,
-    brightness: Brightness.light,
-    primaryColor: primaryLight,
-    scaffoldBackgroundColor: backgroundLight,
-    colorScheme: const ColorScheme.light(
-      primary: primaryLight,
-      secondary: secondaryLight,
-      surface: surfaceLight,
-      surfaceVariant: surfaceVariantLight,
-      background: backgroundLight,
-      onPrimary: surfaceLight,
-      onBackground: textPrimaryLight,
-      onSurface: textPrimaryLight,
-    ),
-    // Text Theme utilizes the new colors
-    textTheme: GoogleFonts.interTextTheme().copyWith(
-      displayLarge: GoogleFonts.poppins(
-        fontSize: 56,
-        fontWeight: FontWeight.w900,
-        color: textPrimaryLight,
-        letterSpacing: -1.5,
-        height: 1.1,
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: scheme.surface,
+      splashFactory: NoSplash.splashFactory,
+      textTheme: TextTheme(
+        displayLarge: text(104, 1, medium: true, spacing: -0.03),
+        displayMedium: text(54, 1.1, medium: true, spacing: -0.03),
+        displaySmall: text(38, 1.1, medium: true, spacing: -0.03),
+        headlineLarge: text(32, 1.15, medium: true, spacing: -0.02),
+        headlineMedium: text(28, 1.4, spacing: -0.01),
+        headlineSmall: text(24, 1.25, medium: true, spacing: -0.01),
+        titleLarge: text(20, 1.35, medium: true),
+        titleMedium: text(20, 1.3),
+        titleSmall: text(17, 1.5, medium: true),
+        bodyLarge:
+            text(19, 1.7, color: Color.lerp(scheme.onSurface, quiet, 0.45)),
+        bodyMedium: text(17, 1.6),
+        bodySmall: text(15, 1.5, color: quiet),
+        labelLarge: text(17, 1.3, medium: true),
+        labelMedium: text(15, 1.4, medium: true),
+        labelSmall: GoogleFonts.firaCode(
+            fontSize: 15, height: 1.65, color: scheme.onSurface),
       ),
-      displayMedium: GoogleFonts.poppins(
-        fontSize: 45,
-        fontWeight: FontWeight.w800,
-        color: textPrimaryLight,
-        letterSpacing: -0.5,
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: scheme.onSurface,
+          foregroundColor: scheme.surface,
+          textStyle: text(17, 1.3, medium: true),
+          minimumSize: const Size(44, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        ),
       ),
-      displaySmall: GoogleFonts.poppins(
-        fontSize: 36,
-        fontWeight: FontWeight.w700,
-        color: textPrimaryLight,
-      ),
-      headlineMedium: GoogleFonts.poppins(
-        fontSize: 28,
-        fontWeight: FontWeight.w700,
-        color: textPrimaryLight,
-      ),
-      titleLarge: GoogleFonts.inter(
-        fontSize: 20,
-        fontWeight: FontWeight.w700,
-        color: textPrimaryLight,
-        letterSpacing: 0.1,
-      ),
-      bodyLarge: GoogleFonts.inter(
-        fontSize: 16,
-        color: textPrimaryLight,
-        height: 1.6,
-      ),
-      bodyMedium: GoogleFonts.inter(
-        fontSize: 14,
-        color: textSecondaryLight,
-        height: 1.5,
-      ),
-      labelSmall: GoogleFonts.firaCode(
-        fontSize: 12,
-        color: textSecondaryLight,
-        fontWeight: FontWeight.w500,
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: primaryLight,
-        foregroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        elevation: 0,
-      ),
-    ),
-    cardTheme: CardThemeData(
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: Colors.grey.shade300),
-      ),
-      color: surfaceLight,
-    ),
-    dividerColor: textSecondaryLight.withOpacity(0.2),
-  );
-
-  static ThemeData darkTheme = ThemeData(
-    useMaterial3: true,
-    brightness: Brightness.dark,
-    primaryColor: primaryDark,
-    scaffoldBackgroundColor: backgroundDark,
-    colorScheme: const ColorScheme.dark(
-      primary: primaryDark,
-      secondary: secondaryDark,
-      surface: surfaceDark,
-      surfaceVariant: surfaceVariantDark,
-      background: backgroundDark,
-      onPrimary: backgroundDark,
-      onBackground: primaryTextDark,
-      onSurface: primaryTextDark,
-    ),
-    // Text Theme utilizes the new colors
-    textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme).copyWith(
-      displayLarge: GoogleFonts.poppins(
-        fontSize: 56,
-        fontWeight: FontWeight.w900,
-        color: primaryTextDark,
-        letterSpacing: -1.5,
-        height: 1.1,
-      ),
-      displayMedium: GoogleFonts.poppins(
-        fontSize: 45,
-        fontWeight: FontWeight.w800,
-        color: primaryTextDark,
-        letterSpacing: -0.5,
-      ),
-      displaySmall: GoogleFonts.poppins(
-        fontSize: 36,
-        fontWeight: FontWeight.w700,
-        color: primaryTextDark,
-      ),
-      headlineMedium: GoogleFonts.poppins(
-        fontSize: 28,
-        fontWeight: FontWeight.w700,
-        color: primaryTextDark,
-      ),
-      titleLarge: GoogleFonts.inter(
-        fontSize: 20,
-        fontWeight: FontWeight.w700,
-        color: primaryTextDark,
-        letterSpacing: 0.1,
-      ),
-      bodyLarge: GoogleFonts.inter(
-        fontSize: 16,
-        color: primaryTextDark,
-        height: 1.6,
-      ),
-      bodyMedium: GoogleFonts.inter(
-        fontSize: 14,
-        color: secondaryTextDark,
-        height: 1.5,
-      ),
-      labelSmall: GoogleFonts.firaCode(
-        fontSize: 12,
-        color: secondaryTextDark,
-        fontWeight: FontWeight.w500,
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: primaryDark,
-        foregroundColor: backgroundDark,
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        elevation: 0,
-      ),
-    ),
-    cardTheme: CardThemeData(
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: Color(0xFF334155)),
-      ),
-      color: surfaceDark,
-    ),
-    dividerColor: secondaryTextDark.withOpacity(0.2),
-  );
+    );
+  }
 }

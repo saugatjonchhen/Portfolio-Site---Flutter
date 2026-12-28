@@ -2,6 +2,7 @@
   {
     "title": "Senior Flutter Developer",
     "company": "Bits Kraft",
+    "shortName": "Bits Kraft",
     "duration": "November 2024 – Present",
     "description": "Developing and maintaining Flutter applications for Android and iOS platforms.",
     "seniorityLevel": "Senior",
@@ -13,6 +14,7 @@
   {
     "title": "Senior Flutter Developer",
     "company": "Educonnect Consultancy & Software Development Company Pvt. Ltd.",
+    "shortName": "Educonnect",
     "duration": "November 2022 – November 2024",
     "description": "Worked on large-scale Flutter applications following Agile SCRUM methodology.",
     "seniorityLevel": "Senior",
@@ -26,6 +28,7 @@
   {
     "title": "Senior Mobile Developer",
     "company": "Proshore Nepal Pvt. Ltd.",
+    "shortName": "Proshore Nepal",
     "duration": "January 2021 – November 2022",
     "description": "Worked on Flutter web and mobile applications with strong testing practices.",
     "seniorityLevel": "Senior",
@@ -39,6 +42,7 @@
   {
     "title": "Senior Android Developer",
     "company": "Nectar Digit Pvt. Ltd.",
+    "shortName": "Nectar Digit",
     "duration": "June 2021 – December 2021",
     "description": "Developed Android and Flutter applications with payment gateway integrations.",
     "seniorityLevel": "Senior",
@@ -51,6 +55,7 @@
   {
     "title": "Senior Android Developer / Project Manager",
     "company": "Infycel Technology Pvt. Ltd.",
+    "shortName": "Infycel Technology",
     "duration": "March 2020 – May 2021",
     "description": "Led projects and managed teams while actively developing Android applications.",
     "seniorityLevel": "Senior",
@@ -64,6 +69,7 @@
   {
     "title": "Senior Android Developer",
     "company": "Applyjob Pvt. Ltd.",
+    "shortName": "Applyjob",
     "duration": "September 2019 – February 2020",
     "description": "Worked on publishing and maintaining Android applications.",
     "seniorityLevel": "Senior",
@@ -76,6 +82,7 @@
   {
     "title": "Senior Android Developer",
     "company": "Omlot Express Pvt. Ltd.",
+    "shortName": "Omlot Express",
     "duration": "May 2019 – September 2019",
     "description": "Developed Android apps using MVVM and Jetpack components.",
     "seniorityLevel": "Senior",
@@ -88,6 +95,7 @@
   {
     "title": "Junior Android Developer",
     "company": "Source Taggers Pvt. Ltd.",
+    "shortName": "Source Taggers",
     "duration": "October 2017 – April 2019",
     "description": "Built Android applications and backend APIs.",
     "seniorityLevel": "Junior",

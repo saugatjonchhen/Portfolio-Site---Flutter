@@ -6,9 +6,22 @@ class Project {
   final String? imageUrl;
   final String? demoUrl;
   final String? sourceUrl;
-  final String? client; // NEW: To show "Freelance", "Company Name", etc.
+  final String? client;
 
-  Project({
+  /// Shown large on the home page.
+  final bool featured;
+  final List<String> screenshots;
+
+  /// True while [screenshots] are drawn samples; the page then says so.
+  final bool sampleScreenshots;
+
+  // The project's story. A part that is null is left out of the page.
+  final String? role;
+  final String? problem;
+  final String? work;
+  final String? result;
+
+  const Project({
     required this.id,
     required this.title,
     required this.description,
@@ -17,6 +30,13 @@ class Project {
     this.demoUrl,
     this.sourceUrl,
     this.client,
+    this.featured = false,
+    this.screenshots = const [],
+    this.sampleScreenshots = false,
+    this.role,
+    this.problem,
+    this.work,
+    this.result,
   });
 
   factory Project.fromJson(Map<String, dynamic> json) {
@@ -29,6 +49,13 @@ class Project {
       demoUrl: json['demoUrl'],
       sourceUrl: json['sourceUrl'],
       client: json['client'],
+      featured: json['featured'] ?? false,
+      screenshots: List<String>.from(json['screenshots'] ?? const []),
+      sampleScreenshots: json['sampleScreenshots'] ?? false,
+      role: json['role'],
+      problem: json['problem'],
+      work: json['work'],
+      result: json['result'],
     );
   }
 }
