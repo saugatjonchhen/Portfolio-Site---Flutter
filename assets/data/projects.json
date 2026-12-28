@@ -151,6 +151,9 @@
     "imageUrl": null,
     "demoUrl": "https://saugatjonchhen.netlify.app/",
     "sourceUrl": "https://github.com/saugatjonchhen/Portfolio-Site---Flutter",
-    "client": "Self Project"
+    "client": "Self Project",
+    "problem": "I needed one place to show my work. As a Flutter developer, I wanted to build it with the same tool I use for mobile apps, rather than a website builder.",
+    "work": "This is the site you are looking at. It brings together my projects, experience, skills and blog posts, works on phones and computers, and has a dark and a light mode. The career chart is drawn from my job dates, so it updates when they do.",
+    "result": "Visitors can see my work in one place, and the site itself is an example of what Flutter can do on the web. The code is public on GitHub."
   }
 ]

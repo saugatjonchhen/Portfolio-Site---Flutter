@@ -63,7 +63,7 @@ class _ProjectView extends StatelessWidget {
     };
     final story = {
       if (project.problem != null) 'The problem': project.problem!,
-      if (project.work != null) 'What the app does': project.work!,
+      if (project.work != null) 'What it does': project.work!,
       if (project.result != null) 'The result': project.result!,
     };
 
