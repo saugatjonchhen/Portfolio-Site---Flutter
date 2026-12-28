@@ -21,7 +21,7 @@ Built as a Single-Page Application (SPA), the site prioritizes user experience w
 Edit the files in `assets/data/`, then push to rebuild the site.
 
 *   `experience.json`: `duration` draws the career chart. Write it as `November 2024 – Present`.
-*   `projects.json`: `featured` shows a project large on the home page. `screenshots` lists image paths. Set `sampleScreenshots` to `false` once the images are real, which removes the "Sample screens" caption. `role`, `problem`, `work` and `result` appear on the project page when filled in.
+*   `projects.json`: `featured` shows a project large on the home page. `screenshots` lists image paths, and `screenshotRatio` is their width divided by height (0.46 if left out). Set `sampleScreenshots` to `false` once the images are real, which removes the "Sample screens" caption. `role`, `problem`, `work` and `result` appear on the project page when filled in.
 *   `skills.json`, `education.json` and `certifications.json`: shown as written. A certification's `url` adds a "Show credential" link.
 
 Blog posts are in `lib/data/content/blog_content.dart`.

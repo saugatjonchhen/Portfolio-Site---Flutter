@@ -127,7 +127,7 @@ class ScreenshotPanel extends StatelessWidget {
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 250),
                     child: AspectRatio(
-                      aspectRatio: 540 / 1170,
+                      aspectRatio: project.screenshotRatio,
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(14),
                         child: Image.asset(

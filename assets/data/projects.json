@@ -15,11 +15,11 @@
     "client": "BitsKraft pvt. ltd.",
     "featured": true,
     "screenshots": [
-      "assets/images/projects/dumci1.png",
-      "assets/images/projects/dumci2.png",
-      "assets/images/projects/dumci3.png"
+      "assets/images/projects/dumci-home.jpg",
+      "assets/images/projects/dumci-meal.jpg",
+      "assets/images/projects/dumci-history.jpg"
     ],
-    "sampleScreenshots": true,
+    "screenshotRatio": 0.491,
     "role": null,
     "problem": null,
     "work": null,

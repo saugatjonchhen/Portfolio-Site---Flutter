@@ -12,6 +12,9 @@ class Project {
   final bool featured;
   final List<String> screenshots;
 
+  /// Width divided by height of the screenshots.
+  final double screenshotRatio;
+
   /// True while [screenshots] are drawn samples; the page then says so.
   final bool sampleScreenshots;
 
@@ -32,6 +35,7 @@ class Project {
     this.client,
     this.featured = false,
     this.screenshots = const [],
+    this.screenshotRatio = 540 / 1170,
     this.sampleScreenshots = false,
     this.role,
     this.problem,
@@ -51,6 +55,7 @@ class Project {
       client: json['client'],
       featured: json['featured'] ?? false,
       screenshots: List<String>.from(json['screenshots'] ?? const []),
+      screenshotRatio: json['screenshotRatio'] ?? 540 / 1170,
       sampleScreenshots: json['sampleScreenshots'] ?? false,
       role: json['role'],
       problem: json['problem'],
