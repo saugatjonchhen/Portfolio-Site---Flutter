@@ -75,6 +75,42 @@
     "result": "Students can now review courses, prices and ratings in one place before deciding where to apply."
   },
   {
+    "id": "koili",
+    "title": "Koili",
+    "description": "An offline-first mobile app, now in development.",
+    "tags": [
+      "Offline-first",
+      "Codemagic",
+      "Azure Pipelines"
+    ],
+    "imageUrl": null,
+    "demoUrl": null,
+    "sourceUrl": null,
+    "client": "BitsKraft pvt. ltd.",
+    "role": "Building the app from scratch",
+    "problem": "The app has to stay useful even when there is no internet connection.",
+    "work": "Koili is designed to work offline first, then sync its data when a connection is available. I am building the app from scratch, including the engine that keeps the data in sync.",
+    "result": "The app is still in development. Builds are deployed with Codemagic and tested on Azure Pipelines."
+  },
+  {
+    "id": "ssf",
+    "title": "SSF Nepal",
+    "description": "The mobile app of Nepal's Social Security Fund.",
+    "tags": [
+      "Android",
+      "iOS",
+      "Java backend"
+    ],
+    "imageUrl": "https://play-lh.googleusercontent.com/8gwTttzeofpY0_F4xswm2CBBKKo3I-0N_IAlFA6xXycmkwJZ0oNlQuiaPPZSyrxNQB-SkqhlFtxW-_3MpKUcLg=w480-h960-rw",
+    "demoUrl": "https://play.google.com/store/apps/details?id=np.gov.ssf&hl=en",
+    "sourceUrl": null,
+    "client": "BitsKraft pvt. ltd.",
+    "role": "Bug fixes, new features and store releases",
+    "problem": "The app had bugs that needed fixing, and the fund wanted to offer its members a new type of loan, the gap loan.",
+    "work": "SSF gives members of Nepal's Social Security Fund access to the fund's services from their phone. I fixed most of the app's bugs and released the gap loan feature.",
+    "result": "The improved app, with the gap loan feature, is published on Google Play and the App Store."
+  },
+  {
     "id": "datingscript",
     "title": "DatingScript",
     "description": "Dating application published on Google Play Store.",
