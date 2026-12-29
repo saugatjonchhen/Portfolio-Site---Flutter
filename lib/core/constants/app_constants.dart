@@ -3,7 +3,11 @@ class AppConstants {
   static const String role = 'Senior Mobile Developer';
   static const String photo = 'assets/images/img_profile.jpg';
 
-  static const String resumeUrl = '/resume.pdf';
+  /// Files in web/cv, by the name shown in the download menu.
+  static const Map<String, String> resumes = {
+    'Global version': '/cv/Saugat-Jonchhen-CV-Global.pdf',
+    'Nepal version': '/cv/Saugat-Jonchhen-CV-Nepal.pdf',
+  };
   static const String emailUrl = 'mailto:saugat.john09@gmail.com';
   static const String githubUrl = 'https://github.com/saugatjonchhen';
   static const String linkedinUrl =

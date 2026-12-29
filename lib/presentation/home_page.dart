@@ -335,9 +335,27 @@ class _Panel extends ConsumerWidget {
             runSpacing: 8,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              FilledButton(
-                onPressed: () => openUrl(AppConstants.resumeUrl),
-                child: const Text('Download resume'),
+              MenuAnchor(
+                alignmentOffset: const Offset(0, 8),
+                menuChildren: [
+                  for (final MapEntry(key: name, value: url)
+                      in AppConstants.resumes.entries)
+                    MenuItemButton(
+                      onPressed: () => openUrl(url),
+                      child: Text(name),
+                    ),
+                ],
+                builder: (_, menu, __) => FilledButton(
+                  onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text('Download resume'),
+                      SizedBox(width: 8),
+                      Icon(Icons.expand_more, size: 20),
+                    ],
+                  ),
+                ),
               ),
               TextLink(
                 dark ? 'Light mode' : 'Dark mode',

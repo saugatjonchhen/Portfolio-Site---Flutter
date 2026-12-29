@@ -7,6 +7,12 @@
 command = "git clone --depth 1 -b 3.35.6 https://github.com/flutter/flutter.git $HOME/flutter-sdk && $HOME/flutter-sdk/bin/flutter build web --release"
 publish = "build/web"
 
+# The address of the resume before there were two versions
+[[redirects]]
+from = "/resume.pdf"
+to = "/cv/Saugat-Jonchhen-CV-Global.pdf"
+status = 301
+
 # Essential configuration for single-page apps (SPA) like Flutter
 # This ensures that /blogs/1 loads correctly, not just /index.html
 [[redirects]]

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:my_portfolio/core/constants/app_constants.dart';
 import 'package:my_portfolio/core/theme/app_theme.dart';
 import 'package:my_portfolio/core/utils/article_sections.dart';
 import 'package:my_portfolio/core/utils/month_range.dart';
@@ -182,6 +183,26 @@ void main() {
     await _settle(tester);
     expect(find.text('Download resume'), findsOneWidget);
   });
+
+  for (final size in [desktop, const Size(390, 844)]) {
+    testWidgets('both resumes can be chosen at ${size.width.toInt()} px',
+        (tester) async {
+      await _open(tester, '/', size);
+      final button = find.text('Download resume');
+      await tester.ensureVisible(button);
+      await _settle(tester);
+      for (final MapEntry(key: name, value: url)
+          in AppConstants.resumes.entries) {
+        expect(File('web$url').existsSync(), isTrue);
+        expect(find.text(name), findsNothing);
+        await tester.tap(button);
+        await _settle(tester);
+        expect(find.text(name).hitTestable(), findsOneWidget);
+        await tester.tap(button);
+        await _settle(tester);
+      }
+    });
+  }
 
   testWidgets('certifications link to their credential', (tester) async {
     await _open(tester, '/', desktop);

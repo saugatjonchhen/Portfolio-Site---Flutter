@@ -26,6 +26,8 @@ Edit the files in `assets/data/`, then push to rebuild the site.
 
 Blog posts are in `lib/data/content/blog_content.dart`.
 
+The resumes are the PDFs in `web/cv/`. Replace a file and keep its name to update it.
+
 ---
 
 ## 🛠 Technology & Architecture
