@@ -45,11 +45,14 @@ class PortfolioNotifier extends AsyncNotifier<PortfolioState> {
   }
 
   Future<PortfolioState> _loadPortfolio() async {
-    final education = await PortfolioDataService.loadEducation();
-    final certifications = await PortfolioDataService.loadCertifications();
-    final experience = await PortfolioDataService.loadExperience();
-    final projects = await PortfolioDataService.loadProjects();
-    final skills = await PortfolioDataService.loadSkills();
+    // Together, not one by one: each file costs a round trip to the server.
+    final (education, certifications, experience, projects, skills) = await (
+      PortfolioDataService.loadEducation(),
+      PortfolioDataService.loadCertifications(),
+      PortfolioDataService.loadExperience(),
+      PortfolioDataService.loadProjects(),
+      PortfolioDataService.loadSkills(),
+    ).wait;
 
     return PortfolioState(
       education: education,

@@ -43,6 +43,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link rel="manifest" href="manifest.json">
+
+    <!-- Files the app reads on every start -->
+    <link rel="preload" as="fetch" crossorigin href="assets/FontManifest.json">
+    <link rel="preload" as="fetch" crossorigin href="assets/AssetManifest.bin.json">
+    <link rel="preload" as="fetch" crossorigin href="assets/assets/data/education.json">
+    <link rel="preload" as="fetch" crossorigin href="assets/assets/data/certifications.json">
+    <link rel="preload" as="fetch" crossorigin href="assets/assets/data/experience.json">
+    <link rel="preload" as="fetch" crossorigin href="assets/assets/data/projects.json">
+    <link rel="preload" as="fetch" crossorigin href="assets/assets/data/skills.json">
 </head>
 <body style="overflow: hidden;">
 <!-- Cloudflare Web Analytics -->
@@ -69,6 +78,9 @@
     }
 </style>
 
-<script src="flutter_bootstrap.js" async></script>
+<!-- web/flutter_bootstrap.js, inlined to save a request -->
+<script>
+  {{flutter_bootstrap_js}}
+</script>
 </body>
 </html>

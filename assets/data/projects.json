@@ -15,9 +15,9 @@
     "client": "BitsKraft pvt. ltd.",
     "featured": true,
     "screenshots": [
-      "assets/images/projects/dumci-home.jpg",
-      "assets/images/projects/dumci-meal.jpg",
-      "assets/images/projects/dumci-history.jpg"
+      "assets/images/projects/dumci-home.webp",
+      "assets/images/projects/dumci-meal.webp",
+      "assets/images/projects/dumci-history.webp"
     ],
     "screenshotRatio": 0.491,
     "role": null,
@@ -41,8 +41,8 @@
     "client": "SumX Inc. pvt. ltd (Freelance)",
     "featured": true,
     "screenshots": [
-      "assets/images/projects/sumx-clock.jpg",
-      "assets/images/projects/sumx-timesheet.jpg"
+      "assets/images/projects/sumx-clock.webp",
+      "assets/images/projects/sumx-timesheet.webp"
     ],
     "screenshotRatio": 0.504,
     "role": null,
@@ -65,8 +65,8 @@
     "client": "Educonnect Consultancy",
     "featured": true,
     "screenshots": [
-      "assets/images/projects/educonnect-home.jpg",
-      "assets/images/projects/educonnect-search.jpg"
+      "assets/images/projects/educonnect-home.webp",
+      "assets/images/projects/educonnect-search.webp"
     ],
     "screenshotRatio": 0.491,
     "role": null,

@@ -3,14 +3,27 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 
 import 'core/theme/app_theme.dart';
+import 'providers/portfolio_provider.dart';
 import 'router/app_router.dart';
 
 // Riverpod provider for theme state
 final themeModeProvider = StateProvider<ThemeMode>((ref) => ThemeMode.dark);
 
-void main() {
+Future<void> main() async {
   usePathUrlStrategy();
-  runApp(const ProviderScope(child: MyApp()));
+  WidgetsFlutterBinding.ensureInitialized();
+  // Building the theme starts the font downloads.
+  AppTheme.darkTheme;
+
+  // web/index.html shows the name until the first frame, so have the content
+  // ready for that frame.
+  final container = ProviderContainer();
+  try {
+    await container.read(portfolioProvider.future);
+  } catch (_) {
+    // The pages show the error.
+  }
+  runApp(UncontrolledProviderScope(container: container, child: const MyApp()));
 }
 
 class MyApp extends ConsumerWidget {
