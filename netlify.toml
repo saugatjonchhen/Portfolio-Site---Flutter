@@ -4,7 +4,16 @@
 # Flutter is pinned because newer releases can break dependencies.
 # Keep in sync with local Flutter.
 [build]
-command = "git clone --depth 1 -b 3.35.6 https://github.com/flutter/flutter.git $HOME/flutter-sdk && $HOME/flutter-sdk/bin/flutter build web --release"
+# Netlify may keep $HOME between builds, so an existing copy is reused.
+command = '''
+SDK="$HOME/flutter-3.35.6"
+if ! [ -f "$SDK/.ready" ]; then
+  rm -rf "$SDK" &&
+  git clone --depth 1 -b 3.35.6 https://github.com/flutter/flutter.git "$SDK" &&
+  touch "$SDK/.ready" || exit 1
+fi
+"$SDK/bin/flutter" build web --release
+'''
 publish = "build/web"
 
 # The address of the resume before there were two versions
