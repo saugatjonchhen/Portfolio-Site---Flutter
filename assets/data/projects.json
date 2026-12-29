@@ -110,7 +110,7 @@
       "Android"
     ],
     "imageUrl": "https://play-lh.googleusercontent.com/hj1CcvO9Trzh6tqC4fyAY9NFfJYWlgrnp23TVRmWOyXlVEZDmtyJifwRjRFNVIH0iQXY=w480-h960-rw",
-    "demoUrl": "https://play.google.com/store/apps/details?id=com.nectardigit.jageer",
+    "demoUrl": null,
     "sourceUrl": null,
     "client": "Nectar Digit Pvt. Ltd."
   },
@@ -137,7 +137,7 @@
       "E-commerce"
     ],
     "imageUrl": null,
-    "demoUrl": "https://play.google.com/store/apps/details?id=com.infycel.bazarexchange",
+    "demoUrl": null,
     "sourceUrl": null,
     "client": "Infycel Technology Pvt. Ltd."
   },

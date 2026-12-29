@@ -36,12 +36,12 @@
   ],
   "APIs and networking": [
     "REST API",
-    "JSON"
-  ],
-  "Databases and storage": [
+    "JSON",
     "Dio",
     "Http",
-    "Websockets",
+    "Websockets"
+  ],
+  "Databases and storage": [
     "Local Storage",
     "Firebase (Firestore/Auth/Cloud Functions)",
     "Hive",

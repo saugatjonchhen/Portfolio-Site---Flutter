@@ -59,12 +59,6 @@ class PortfolioNotifier extends AsyncNotifier<PortfolioState> {
       skills: skills,
     );
   }
-
-  /// Optional: refresh manually
-  Future<void> refresh() async {
-    state = const AsyncLoading();
-    state = await AsyncValue.guard(_loadPortfolio);
-  }
 }
 
 /// ----------------------------

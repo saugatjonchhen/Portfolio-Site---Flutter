@@ -32,22 +32,19 @@ The resumes are the PDFs in `web/cv/`. Replace a file and keep its name to updat
 
 ## 🛠 Technology & Architecture
 
-The entire front-end of this personal website is built using **Flutter**. This choice was made to leverage a single codebase for high-quality, native-level performance and design consistency across all target platforms (Web, Mobile).
+The whole site is built with **Flutter** for the web.
 
 | Category | Technology / Library | Purpose |
 | :--- | :--- | :--- |
-| **Framework** | **Flutter** (3.x+) | Primary UI toolkit, ensuring a single codebase for Web and Mobile. |
-| **Language** | **Dart** | High-level, optimized language for the Flutter framework. |
-| **Routing** | `go_router` | Handles declarative navigation and deep linking for clean, shareable URLs (e.g., `/blogs/123`). |
-| **Layout** | **Custom Responsive Utilities** | Uses `LayoutBuilder` and custom size breakpoints to adapt content, column count, and padding for optimal viewing on any device. |
-| **UI/Design** | **Material Design 3** | Adheres to modern design principles, supporting a consistent, aesthetic theme (including dark mode compatibility). |
-| **Deployment** | Web (SPA) / Android (APK) | Built to be easily deployed to hosting services like GitHub Pages or Firebase Hosting, and packaged as a mobile application. |
+| **Framework** | **Flutter** (3.35.6) | The version is pinned in `netlify.toml`; keep it the same locally. |
+| **State** | `flutter_riverpod` | Loads the content once and holds the light or dark mode. |
+| **Routing** | `go_router` | Clean, shareable URLs (e.g., `/projects/dumci`). |
+| **Text** | `google_fonts`, `flutter_markdown_plus` | Fonts, and blog posts written in Markdown. |
+| **Hosting** | Netlify | Builds and publishes `main` on every push. |
 
 ---
 
 ## 📂 Folder Structure
-
-The project employs a clear feature-based folder structure to maintain separation of concerns:
 
 ```text
 lib/

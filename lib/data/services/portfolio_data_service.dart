@@ -39,13 +39,12 @@ class PortfolioDataService {
   }
 
   static Future<Map<String, List<String>>> loadSkills() async {
-    final jsonString =
-    await rootBundle.loadString('assets/data/skills.json');
+    final jsonString = await rootBundle.loadString('assets/data/skills.json');
 
     final Map<String, dynamic> decoded = json.decode(jsonString);
 
     return decoded.map(
-          (key, value) => MapEntry(key, List<String>.from(value)),
+      (key, value) => MapEntry(key, List<String>.from(value)),
     );
   }
 }
