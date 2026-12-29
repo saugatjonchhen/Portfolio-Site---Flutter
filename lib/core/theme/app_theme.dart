@@ -1,30 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Warm neutrals and one accent. Roles used across the app:
+/// Cool neutrals and one accent, a blue close to Flutter's own. Roles used across the app:
 /// `surface` page, `surfaceContainer` panels, `onSurface` text,
 /// `onSurfaceVariant` quiet text, `outlineVariant` hairlines,
 /// `outline` chart bars, `primary` accent.
 class AppTheme {
   static final ThemeData darkTheme = _build(const ColorScheme.dark(
-    surface: Color(0xFF191817),
-    surfaceContainer: Color(0xFF26241F),
-    onSurface: Color(0xFFF1EEE8),
-    onSurfaceVariant: Color(0xFFB9B3A9),
-    outline: Color(0xFF6F6A62),
-    outlineVariant: Color(0xFF34312D),
-    primary: Color(0xFFFF7A57),
-    onPrimary: Color(0xFF191817),
+    surface: Color(0xFF16181B),
+    surfaceContainer: Color(0xFF212429),
+    onSurface: Color(0xFFF1F3F5),
+    onSurfaceVariant: Color(0xFFA9AFB8),
+    outline: Color(0xFF6A7079),
+    outlineVariant: Color(0xFF30343A),
+    primary: Color(0xFF54C5F8),
+    onPrimary: Color(0xFF16181B),
   ));
 
   static final ThemeData lightTheme = _build(const ColorScheme.light(
-    surface: Color(0xFFFAFAF9),
-    surfaceContainer: Color(0xFFECEBE9),
-    onSurface: Color(0xFF1C1B1A),
-    onSurfaceVariant: Color(0xFF5E5A55),
-    outline: Color(0xFFA9A49D),
-    outlineVariant: Color(0xFFDCD9D5),
-    primary: Color(0xFFBF3A17),
+    surface: Color(0xFFF8F9FA),
+    surfaceContainer: Color(0xFFE9ECEF),
+    onSurface: Color(0xFF17181A),
+    onSurfaceVariant: Color(0xFF565C65),
+    outline: Color(0xFFA0A6AF),
+    outlineVariant: Color(0xFFD9DDE2),
+    primary: Color(0xFF0B62B8),
     onPrimary: Color(0xFFFFFFFF),
   ));
 
