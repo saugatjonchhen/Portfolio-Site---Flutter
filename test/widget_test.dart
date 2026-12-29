@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -203,6 +204,22 @@ void main() {
       }
     });
   }
+
+  testWidgets('hidden projects stay off the site', (tester) async {
+    final all =
+        json.decode(File('assets/data/projects.json').readAsStringSync())
+            as List<dynamic>;
+    await _open(tester, '/', desktop);
+    for (final project in all) {
+      expect(find.text(project['title']),
+          project['hidden'] == true ? findsNothing : findsOneWidget);
+    }
+    for (final project in all.where((p) => p['hidden'] == true)) {
+      AppRouter.router.go('/projects/${project['id']}');
+      await _settle(tester);
+      expect(find.text('Project not found'), findsOneWidget);
+    }
+  });
 
   testWidgets('certifications link to their credential', (tester) async {
     await _open(tester, '/', desktop);

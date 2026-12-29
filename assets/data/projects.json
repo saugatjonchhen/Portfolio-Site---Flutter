@@ -76,6 +76,7 @@
   },
   {
     "id": "koili",
+    "hidden": true,
     "title": "Koili",
     "description": "An offline-first mobile app, now in development.",
     "tags": [

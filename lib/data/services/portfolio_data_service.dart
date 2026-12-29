@@ -32,10 +32,13 @@ class PortfolioDataService {
     return data.map((e) => Experience.fromJson(e)).toList();
   }
 
-  /// Projects
+  /// Projects, without those marked `hidden` in the JSON.
   static Future<List<Project>> loadProjects() async {
     final data = await _loadJsonList('assets/data/projects.json');
-    return data.map((e) => Project.fromJson(e)).toList();
+    return [
+      for (final e in data)
+        if (e['hidden'] != true) Project.fromJson(e),
+    ];
   }
 
   static Future<Map<String, List<String>>> loadSkills() async {
