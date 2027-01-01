@@ -13,6 +13,7 @@
   "Frameworks and libraries": [
     "Flutter",
     "Android SDK",
+    "Jetpack",
     "Laravel"
   ],
   "State management": [
@@ -24,6 +25,7 @@
   "Architecture and practices": [
     "MVVM",
     "Clean Architecture",
+    "Offline-first sync",
     "Agile (SCRUM)",
     "Code Refactoring",
     "Reusable Components"
@@ -51,6 +53,7 @@
     "eSewa",
     "Khalti",
     "Google Maps & Directions API",
+    "Apple Health",
     "Authentication",
     "Firebase Cloud Messaging",
     "OneSignal",
@@ -68,6 +71,8 @@
     "GitHub",
     "Visual Studio Code",
     "Xcode",
+    "Codemagic",
+    "Azure Pipelines",
     "Windsurf"
   ]
 }

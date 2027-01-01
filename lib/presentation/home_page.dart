@@ -129,7 +129,8 @@ class _HomePageState extends ConsumerState<HomePage> {
           child: Text(
             'Passionate about creating intuitive and engaging user '
             'experiences. Specialized in transforming ideas into beautifully '
-            'crafted, performant applications.',
+            'crafted, performant applications. Shared first prize in a code '
+            'competition at a Flutter Kathmandu meetup.',
             style: text.headlineMedium!
                 .copyWith(fontSize: (width * 0.023).clamp(22, 28)),
           ),

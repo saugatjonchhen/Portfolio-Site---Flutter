@@ -94,6 +94,24 @@
     "result": "The app is still in development. Builds are deployed with Codemagic and tested on Azure Pipelines."
   },
   {
+    "id": "hisava",
+    "title": "Hisava",
+    "description": "A private, offline-first budgeting app.",
+    "tags": [
+      "Flutter",
+      "Android",
+      "Offline-first"
+    ],
+    "imageUrl": null,
+    "demoUrl": "https://hisava.netlify.app/",
+    "sourceUrl": null,
+    "client": "Self Project",
+    "role": "Design, app and website",
+    "problem": "I wanted full control of my personal finances, without handing my data to a cloud service or linking a bank account.",
+    "work": "Hisava tracks income, expenses, savings and investments, and everything stays on the device. I designed and built the whole product in my own time: the app in Flutter, the website in React and the branding.",
+    "result": "The app is in early access and can be downloaded from its website."
+  },
+  {
     "id": "ssf",
     "title": "SSF Nepal",
     "description": "The mobile app of Nepal's Social Security Fund.",
